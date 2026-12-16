@@ -4,7 +4,7 @@ $$
 \begin{align}
 m\ddot{x_c} &= F_x - F_\tau \\
 m\ddot{y_c} &= - F_y + F_n \\
-I\ddot{\theta} &= F_\tau l \sin{\theta} - F_n l \cos{\theta} - R
+I\ddot{\theta} &= F_\tau l \sin{\theta} - F_n l \cos{\theta} - R - \eta _{\theta} \dot{\theta}
 
 \end{align}
 $$
@@ -97,7 +97,7 @@ Take into equation (2) and (3), we have:
 $$
 \begin{align}
     -ml\cdot(\sin\theta\cdot\dot{\theta}^2-\cos\theta\cdot\ddot{\theta}) &= - F_y + F_n \\
-    I\ddot{\theta} &= F_\tau l \sin{\theta} - F_n l \cos{\theta} - R
+    I\ddot{\theta} &= F_\tau l \sin{\theta} - F_n l \cos{\theta} - R - \eta _{\theta} \dot{\theta}
 \end{align}
 $$
 Because the relative velocity $\Delta v = v_p-(-v_0)$ between the contact surfaces is not 0, from using *the Coulomb Friction Model* we have for $F_\tau$:
@@ -109,13 +109,13 @@ Thus we can deduce from the identity of $F_n$ in both equations that:
 $$
 \begin{align}
     F_n &= -ml\cdot(\sin\theta\cdot\dot{\theta}^2-\cos\theta\cdot\ddot{\theta}) + F_y \\
-    F_n &= \frac{I\ddot{\theta} + R}{l ({\mu}_m \sin\theta - \cos{\theta})}
+    F_n &= \frac{I\ddot{\theta} + R + \eta _{\theta}\dot{\theta}}{l ({\mu}_m \sin\theta - \cos{\theta})}
 \end{align}
 $$
 So we can deduce the motion DE for this phase:
 $$
 \begin{align}
-    I\ddot{\theta}=({\mu}_m \sin \theta -\cos \theta )\left[ F_0+ml(-\sin \theta\cdot \dot{\theta }^2 + \cos \theta \cdot  \ddot{\theta }) \right]l-k_R(\theta-{\theta}_0)
+    I\ddot{\theta}=({\mu}_m \sin \theta -\cos \theta )\left[ F_0+ml(-\sin \theta\cdot \dot{\theta }^2 + \cos \theta \cdot  \ddot{\theta }) \right]l-k_R(\theta-{\theta}_0) - \eta _{\theta} \dot{\theta}
 \end{align}
 $$
 To simplify the expression, we denote:
@@ -125,7 +125,7 @@ $$
 then the equation becomes:
 $$
 \begin{align}
-(I - r_{\mu} m l^2 \cos \theta )\ddot{\theta} + r_{\mu } m l^2 \sin \theta \cdot \dot{\theta }^2 -r_{\mu }F_0 l + k_R (\theta -{\theta }_0) =0 
+(I - r_{\mu} m l^2 \cos \theta )\ddot{\theta} + r_{\mu } m l^2 \sin \theta \cdot \dot{\theta }^2 -r_{\mu }F_0 l + k_R (\theta -{\theta }_0) + \eta _{\theta} \dot{\theta} =0 
 \end{align}
 $$
 If we further denote:
@@ -133,25 +133,25 @@ $$
 \begin{align*}
     I_1 &\coloneqq I - r_{\mu} m l^2 \cos \theta \\
 I_2 &\coloneqq r_{\mu } m l^2 \sin \theta\\
-\theta_\alpha &\coloneqq \frac{r_{\mu }F_0 l}{k_R} + {\theta }_0\\
+\theta_\mu &\coloneqq \frac{r_{\mu }F_0 l}{k_R} + {\theta }_0\\
 \end{align*}
 $$
 The equation shall be:
 $$
 \begin{align}
-    I_1 \ddot{ \theta} +I_2\dot{\theta }^2+k_R(\theta -\theta _\alpha)=0  
+    I_1 \ddot{ \theta} +I_2\dot{\theta }^2+k_R(\theta -\theta _\mu)  +\eta _{\theta} \dot{\theta}=0  
 \end{align}
 $$
 By substituting $\ddot{\theta} = \frac{1}{2}\frac{\mathrm{d} (\dot{\theta}^2)}{\mathrm{d} \theta}$, the equation becomes a linear ODE:
 $$
 \begin{align}
-\frac{\mathrm{d} (\dot{\theta}^2)}{\mathrm{d} \theta }  +\frac{2I_2}{I_1} \dot{\theta }^2+2k_R\frac{\theta -\theta _\alpha}{I_1}=0
+\frac{\mathrm{d} (\dot{\theta}^2)}{\mathrm{d} \theta }  +\frac{2I_2}{I_1} \dot{\theta }^2+\frac{2k_R}{I_1}\left(\theta -\theta _\mu \right)=0
 \end{align}
 $$
 So the general solution would be:
 $$
 \begin{align}
-    \dot{\theta}^2 = \Phi_1(\theta) = \frac{2k_R}{K(\theta)}\left (-\int_{\theta_0}^{\theta}\frac{K(\beta)}{I_1(\beta)}(\beta-\theta_\alpha(\beta))\mathrm{d}\beta+C\right) 
+    \dot{\theta}^2 = \Phi_1(\theta) = \frac{2k_R}{K(\theta)}\left (-\int_{\theta_0}^{\theta}\frac{K(\beta)}{I_1(\beta)}(\beta-\theta_\mu(\beta))\mathrm{d}\beta+C\right) 
 \end{align}
 $$
 where $K(\theta) = \mathrm{e}^{\int_{\theta_0}^{\theta}\frac{2I_2(\gamma)}{I_1(\gamma)}\mathrm{d}\gamma}$, and C is a constant determined by initial conditions($\theta_0$ and $\dot{y_p}\big|_{t=0}$). The solution function of $\dot{\theta}^2$ in Phase 1.1 would be named $\Phi_1(\theta)$ . The expressions of the functions are listed below.
@@ -159,10 +159,26 @@ $$
 \begin{align*}
     I_1 &\coloneqq I - r_{\mu} m l^2 \cos \theta \\
 I_2 &\coloneqq r_{\mu } m l^2 \sin \theta\\
-\theta_\alpha &\coloneqq \frac{r_{\mu }F_0 l}{k_R} + {\theta }_0\\
+\theta_\mu &\coloneqq \frac{r_{\mu }F_0 l}{k_R} + {\theta }_0\\
 r_{\mu} &\coloneqq {\mu}_m \sin\theta - \cos \theta
 \end{align*}
 $$
+
+The equation above is the solution curve in the $\left(\theta, {\dot{\theta}}^2\right)$ space, or the ***ENERGY SPACE***. Naturally, we also would like to know its expression in the form of $\dot{\theta} =  \varphi(\theta)$ as well, which can be represented as a curve in the $\left(\theta,\dot{\theta}\right)$ space, or the ***PHASE SPACE***. The DE and the solution would be:
+$$
+\begin{align}
+    \frac{\mathrm{d} \dot{\theta}}{\mathrm{d} \theta }  +\frac{I_2}{I_1} \dot{\theta } + \frac{k_R}{I_1}\frac{\theta -\theta _\mu}{\dot{\theta}}=0
+\end{align}
+$$
+$$
+\begin{align}
+    \dot{\theta} = \varphi _1 (\theta) &= \sqrt{\Phi _1(\theta)}\nonumber\\
+    &=\pm\sqrt{\frac{2k_R}{K(\theta)}\left (-\int_{\theta_0}^{\theta}\frac{K(\beta)}{I_1(\beta)}(\beta-\theta_\mu(\beta))\mathrm{d}\beta+C\right)}
+\end{align}
+$$
+where the sign is decided by initial conditions.
+
+Finally, we have to go to our ***REAL SPACE*** of coordinates $\left(t,\theta\right)$.
 
 For Phase 1, to analyze its pattern of motion, we need to see 3 turning points:
 
@@ -229,7 +245,7 @@ The analysis on motion below will be done primarily in three spaces. The first i
 
 The three spaces can all be obtained from previous formulations of the motion equations. They would help us deal with the transition of modes of motion.
 
-So ***first***, we put the two curves $\dot{\theta}^2 = \Phi_1(\theta)$ and $\dot{\theta}^2 = \Phi _2 (\theta)$ together and see their intersection $\theta = \theta _c$ . Phase 1.1 would transform to Phase 1.2 at the point.
+The ***first*** transition point is the transition from sticking to slipping. So what we do is that we put the two curves $\dot{\theta}^2 = \Phi_1(\theta)$ and $\dot{\theta}^2 = \Phi _2 (\theta)$ together and see their intersection $\theta = \theta _c$ . Phase 1.1 would transform to Phase 1.2 at the point.
 
 ***Second***, we'll consider the breakdown of static fiction $F_\tau$ , and show the transition 'back' to Phase 1.1' at $\theta = \theta _f$ .
 
@@ -296,7 +312,7 @@ $$
 
 Actually, just as we mentioned above, we can also find the transition point in our $\left(\theta, {\dot{\theta}}^2\right)$ graph. The point is that the mode of motion changes from sticking $\to$ slipping when the maximum static friction, which could be seen as sliding friction but with a friction coefficient $\mu _s$, can just barely support the mode of motion of Phase 1.2, and in our $\left(\theta, {\dot{\theta}}^2\right)$ graph, it's the point where $\Phi _2$ is tangent with ${\Phi_1}'$, a solution in Phase 1.1 conditions but a $\mu$ which is replaced by $\mu _s$ that starts at this point itself.
 
-In the language of slope field, the ODE ***Eq.9*** directly gives, for any given $\mu$ (we shall call the one taken in the equation to be $\mu$, the real sliding friction coefficient $\mu _m$ ) , a slope field at any point in the $\left(\theta, {\dot{\theta}}^2\right)$ space. Considering the static friction, $\mu \in [-\mu _s , \mu _s]$ , and accordingly the slope everwhere has a range and could be seen as small sections (or two opposite fans🪭🪭) at each point. As long as the slope of the sticking motion solution $\Phi_2$ lies in the range of the two fans, the sticking can go on; so the transition point $\theta_f$ is where the slope of $\Phi _2$ , $\frac{\mathrm{d}\Phi_2}{\mathrm{d}\theta}\big|_{\theta _f}$ coincides with the slope solved at $\mu = \mu _s$ , or the slope of ${\Phi _1}'$ ,  $\frac{\mathrm{d}{\Phi _1}'}{\mathrm{d}\theta}\big|_{\theta _f}$ , where ${\Phi _1}'$ is the solution of Phase 1.1' with an initial value the same as this point $\left(\theta_f, \Phi _2(\theta _f)\right)$ .
+In the language of slope field, the ODE ***Eq.9*** directly gives, for any given $\mu$ (we shall call the one taken in the equation to be $\mu$, the real sliding friction coefficient $\mu _m$ ) , a slope field at any point in the $\left(\theta, {\dot{\theta}}^2\right)$ space, the ***ENERGY SPACE***. Considering the static friction, $\mu \in [-\mu _s , \mu _s]$ , and accordingly the slope everwhere has a range and could be seen as small sections (or two opposite fans🪭🪭) at each point. As long as the slope of the sticking motion solution $\Phi_2$ lies in the range of the two fans, the sticking can go on; so the transition point $\theta_f$ is where the slope of $\Phi _2$ , $\frac{\mathrm{d}\Phi_2}{\mathrm{d}\theta}\big|_{\theta _f}$ coincides with the slope solved at $\mu = \mu _s$ , or the slope of ${\Phi _1}'$ ,  $\frac{\mathrm{d}{\Phi _1}'}{\mathrm{d}\theta}\big|_{\theta _f}$ , where ${\Phi _1}'$ is the solution of Phase 1.1' with an initial value the same as this point $\left(\theta_f, \Phi _2(\theta _f)\right)$ .
 
 In Phase 1, according to ***Eq.6***, the expression for $F_n$ is:
 
@@ -319,7 +335,146 @@ On one hand, we could plot a graph with this expression to see its zeros, where 
 By simple transformation, ***Eq.24*** would give:
 $$
 \begin{align}
-    \frac{\mathrm{d} \dot{\theta}^2}{\mathrm{d}\theta} = 2\left(\frac{F_n - F_0}{ml} \sec \theta + \dot{\theta}^2 \cot \theta \right)
+    \frac{\mathrm{d} \dot{\theta}^2}{\mathrm{d}\theta} = 2\left(\frac{F_n - F_0}{ml} \sec \theta + \dot{\theta}^2 \tan \theta \right), F_n\in \left[0,+\infin\right)
 \end{align}
 $$
-which can be used to plot the slope graph of the **ENERGY SPACE** and the **PHASE SPACE**.
+where $F_n$ is seen as a parameter as $\mu$ .This equation thus directly offers the expression for a fan-like slope field.
+
+[the picture of the $F_n$ slope field to be added]
+
+We can give an analysis of the boundaries, or actual curves of $F_n = 0$ . We'll try to give its form in the ***ENERGY SPACE*** or ***PHASE SPACE***.
+
+In $\Phi _1$ or $\Phi _1 '$ , when $F_n = 0$ , the motion DEs would be: 
+$$
+\begin{align}
+    -ml\cdot(\sin\theta\cdot\dot{\theta}^2-\cos\theta\cdot\ddot{\theta}) + F_y &= 0 \\
+    I\ddot{\theta} + R + \eta _{\theta}\dot{\theta} &= 0
+\end{align}
+$$
+We can solve out:
+$$
+\begin{align}
+    \dot{\theta}^2 =\left[\frac{F_y}{ml} - \frac{k_R }{I}(\theta -{\theta }_0) - \frac{\eta _{\theta}}{I} \dot{\theta}\right]\cot\theta
+\end{align}
+$$
+In $\Phi _2$, when
+$$
+\begin{align}
+   m \ddot{y_c} &= -\frac{m{v_0}^2}{l} \csc^3 \theta = -F_y
+\end{align}
+$$
+and
+$$
+\begin{align}
+    \dot{\theta}^2 = \Phi _2 (\theta) = \frac{{v_0}^2}{l^2}\csc^2\theta
+\end{align}
+$$
+to have: 
+$$
+\begin{align}
+    \dot{\theta}^2 = \frac{F_y}{ml}\sin\theta
+\end{align}
+$$
+## *Phase 2* : Free flight while striking back
+
+### THE MOTION EQUATIONS
+
+Because the tip of the chalk is above the ground( $y_p > 0$ ), we generally assume that the contact forces $F_n$ and $F_\tau$ vanish. So now only the forces applied by hand and gravity remain.
+
+[the graph of force analysis to be added]
+
+The basic motion DEs are:
+$$
+\begin{align}
+    m \ddot{y_c} &= -F_y\\
+    I \ddot{\theta} &= -k_R \left(\theta - \theta _0 \right) - \eta _{\theta} \dot{\theta}
+\end{align}
+$$
+
+Unlike in Phase 1, now in Phase 2 the two motions of spinning (of $\theta$ ) and of vertical displacements (of $y_c$) are independent, so long as the chalk does not touch the ground.
+
+We must check out the initial conditions of Phase 2 first, which is identically the terminal conditions of Phase 1.
+
+If it ends in $\Phi _1$ or $\Phi _1 '$ , its terminal point lies in the boundary line for $\Phi _1 \cap \{F_n = 0\}$ , where $\Phi _1$ implies motion equation for sliding motion is satisfied, i.e. ***Eq.10*** .
+$$
+\begin{align}
+    \Phi _1 \cap \{F_n = 0\} : \dot{\theta}^2 =\frac{F_y}{ml} \csc \theta -\left[ \frac{k_R }{I}(\theta -{\theta }_0) + \frac{\eta _{\theta}}{I} \dot{\theta}\right]\cot\theta
+\end{align}
+$$
+If ends in $\Phi _2$ , its terminal curve would be $\Phi _2 \cap \{F_n = 0\}$ , $\Phi _2$ implying the motion equation for sticking motion, i.e. ***Eq.15*** .
+$$
+\begin{align}
+    \Phi _2 \cap \{F_n = 0\} : \dot{\theta}^2 = \frac{F_y}{ml}\sin\theta
+\end{align}
+$$
+We would denote the terminal angular velocity as $\Omega _i , i= 1, 2$ .
+
+### Recovery Swing
+
+The overall motion represented by ***Eq.30*** is obviously a damped oscilliation, so we would simplify the equation by representing it in a more familiar style:
+$$
+\begin{align}
+    \ddot{\psi} + 2 \beta \omega_0 \dot{\psi} + {\omega _0}^2 \psi = 0
+\end{align}
+$$
+where $\psi \equiv \theta -\theta _0$ , $\beta \equiv \frac{\eta _{\theta}}{2\sqrt{k_R I}}$ , ${\omega _0}^2 \equiv \frac{k_R}{I}$ .
+It's solution in ***phase space*** is:
+$$
+\begin{align}
+    -\ln\sqrt{\dot{\theta}^2 + \left[\omega _1(\theta - \theta _0)\right]^2}+\frac{\beta}{\sqrt{1-\beta ^2}} \arctan \left(\frac{\dot{\theta}}{\omega_1(\theta-\theta_0)}+\frac{\beta}{\sqrt{1-\beta ^2}}\right) = C
+\end{align}
+$$
+where $\omega _1 \equiv \sqrt{1-\beta ^2} \omega _0 = \sqrt{\left(1-\beta^2\right)\frac{k_R}{I}}$ , and $C$ is a constant determined by initial conditions.
+
+We can rewrite it in rescaled polar coordinates $\left(r,\phi \right)$ :
+$$
+\begin{align}
+    r = C\exp\left(k \arctan(tan\phi+k)\right)
+\end{align}
+$$
+where $r \equiv \sqrt{\dot{\theta}^2+\left[\omega _1 (\theta - \theta _0)\right]^2}$ , $\phi \equiv \arctan \frac{\dot{\theta}}{\omega _1 (\theta -\theta _0)}$ are the rescaled polar coordinates, and $k \equiv \frac{\beta}{\sqrt{1-\beta^2}}$.
+
+
+### Smashing Down
+
+Now we are going to consider the last phase of a cycle, i.e., the free falling phase $\Phi _4$ . Strictly speaking, the terminal of it should take $\Phi _3$ into consideration as well. In our conditions, however, the two dimensions of motion seem to have little coupling. Anyway we'll consider its motion equations first.
+
+The motion equations comes directly from ***Eq.2*** , with vanishing $F_n$ .
+$$
+\begin{align}
+    m \ddot{y_c} = -F_y
+\end{align}
+$$
+We are curious about the terminal/impact speed of the tip of the chalk $\dot{y_p}\big|_{t=t_i}$ , which we would denote by $\dot{y_p}\big|_{t=t_i} \equiv -v_1$ . By simple integration the above equation gives:
+$$
+\begin{align}
+    -v_1 &= \dot{y_c}\big|_{t=t_t} - \int _{t_t} ^{t_i} \frac{F_y}{m} \mathrm{d}t \\
+    &=l \cos \theta _t \cdot\dot{\theta}\big|_{\theta = \theta _t} - \int _{t_t} ^{t_i} \frac{F_y}{m} \mathrm{d}t
+\end{align}
+$$
+If the pressing force $F_y$ is conserved, then from the energy conservation law it holds:
+$$
+\begin{align}
+    \frac{1}{2} m v_1 ^2= \frac{1}{2} m l^2 \cos^2 \theta _t \cdot \Omega _i ^2+ \int _{l \sin \theta _0} ^{l \sin \theta _t} F_y(y) \mathrm{d} y\\
+    v_1 = l\sqrt{\cos^2 \theta _t \cdot \Omega _i ^2 +2\int_{l\sin\theta _0} ^{l\sin \theta _t}\frac{F_y}{m}\mathrm{d}y}
+\end{align}
+$$
+If $F_y \equiv F_0$ , then:
+$$
+\begin{align}
+    v_1 = l \sqrt{\cos^2 \theta _t \cdot \Omega _i ^2 +2(\sin\theta _t - \sin \theta _0)\frac{F_0}{m l}}
+\end{align}
+$$
+And now we would like to calculate how the impact transforms this vertical speed to angular velocity.
+$$
+\begin{align}
+    \Delta \dot{\theta} &= \frac{\frac{v_1}{l}}{\frac{I}{ml^2}\cdot\frac{1}{\mu \sin \theta -\cos \theta} - \cos \theta}\\
+\end{align}
+$$
+So when $F_y \equiv F_0$:
+$$
+\begin{align}
+    \Delta \dot{\theta} = \frac{\sqrt{\cos^2 \theta _t \cdot \Omega _i ^2 +2(\sin\theta _t - \sin \theta _0)\frac{F_0}{m l}}}{\frac{I}{ml^2}\cdot\frac{1}{\mu \sin \theta -\cos \theta} - \cos \theta}
+\end{align}
+$$
+Taking in the previously deduced boundary conditions and we can give an upper limit for $\dot{\theta}\big|_{t=t_i}$ , and only when it exceeds the $\dot{\theta}$ given by $\Phi _2$ mode, it can directly enter the sticking phase. 
